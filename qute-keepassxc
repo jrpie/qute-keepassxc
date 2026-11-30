@@ -344,7 +344,7 @@ class InputMethod:
 input_methods = {
         "auto": InputMethod(
             "autodetect login fields using javascript.",
-            lambda user,pw: qute('jseval -q ' + make_js_auto_code(name, pw)),
+            lambda user,pw: qute('jseval -q ' + make_js_auto_code(user, pw)),
             lambda totp: qute('jseval -q ' + make_js_active_code(totp))
         ),
         "active": InputMethod(

@@ -26,7 +26,7 @@ def parse_args(input_methods):
                         choices=input_methods.keys(),
                         help="How to input the credentials: "
                             + " ".join([k + ": " + v.help for k,v in input_methods.items()]),
-                        default="js-auto")
+                        default="auto")
     parser.add_argument('--totp', action='store_true',
                         help="Fill in current TOTP field instead of username/password")
     parser.add_argument('--socket', '-s', default='/run/user/{}/org.keepassxc.KeePassXC.BrowserServer'.format(os.getuid()),
